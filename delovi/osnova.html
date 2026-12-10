@@ -14,6 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{KOREN}}img/favicon-32.png">
 <link rel="apple-touch-icon" href="{{KOREN}}img/ikona.png">
 <link rel="stylesheet" href="{{KOREN}}css/stil.css?v={{VERZIJA}}">
+<script>(function(d){try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('anim')}catch(e){}})(document.documentElement)</script>
 {{DODATNO_ZAGLAVLJE}}
 </head>
 <body>
@@ -35,7 +36,7 @@
 <!-- FS2 traka --><a class="ponuda-traka" href="ponuda.html" data-ponuda-otvori><span class="ponuda-traka__tekst">{{T:pp_traka}}</span><span class="ponuda-traka__dugme">{{T:zatrazite_ponudu}}</span></a><!-- /FS2 traka -->
   <div class="okvir zaglavlje__red">
     <a class="znak" href="index.html">
-      <img src="{{KOREN}}img/logo.png" alt="" width="54" height="72">
+      <span class="znak__slika"><img src="{{KOREN}}img/logo.png" alt="" width="54" height="72"></span>
       <span class="znak__tekst"><span class="znak__ime">Ferti Shop</span><span class="znak__geslo">{{T:geslo}}</span></span><span class="vidljivo-citacu">, {{T:pocetna_strana}}</span>
     </a>
     <button class="meni-dugme" type="button" aria-expanded="false" aria-controls="glavni-meni">
@@ -74,7 +75,7 @@
   <div class="okvir podnozje__mreza">
     <div class="podnozje__firma">
       <a class="znak znak--svetli" href="index.html">
-        <img src="{{KOREN}}img/logo.png" alt="" width="45" height="60">
+        <span class="znak__slika"><img src="{{KOREN}}img/logo.png" alt="" width="45" height="60"></span>
         <span class="znak__tekst"><span class="znak__ime">Ferti Shop</span><span class="znak__geslo">{{T:geslo}}</span></span><span class="vidljivo-citacu">, {{T:pocetna_strana}}</span>
       </a>
       <p>{{T:podnozje_opis}}</p>

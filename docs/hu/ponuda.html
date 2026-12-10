@@ -13,7 +13,8 @@
 <meta name="theme-color" content="#14301f">
 <link rel="icon" type="image/png" sizes="32x32" href="../img/favicon-32.png">
 <link rel="apple-touch-icon" href="../img/ikona.png">
-<link rel="stylesheet" href="../css/stil.css?v=0b9e22336e">
+<link rel="stylesheet" href="../css/stil.css?v=e7e53837eb">
+<script>(function(d){try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('anim')}catch(e){}})(document.documentElement)</script>
 <link rel="canonical" href="https://ferti-shop.com/hu/ponuda.html">
 <meta property="og:url" content="https://ferti-shop.com/hu/ponuda.html">
 <meta property="og:image" content="https://ferti-shop.com/img/og.jpg?v=2">
@@ -45,7 +46,7 @@
 
   <div class="okvir zaglavlje__red">
     <a class="znak" href="index.html">
-      <img src="../img/logo.png" alt="" width="54" height="72">
+      <span class="znak__slika"><img src="../img/logo.png" alt="" width="54" height="72"></span>
       <span class="znak__tekst"><span class="znak__ime">Ferti Shop</span><span class="znak__geslo">Megoldások a sikeres termeléshez</span></span><span class="vidljivo-citacu">, kezdőlap</span>
     </a>
     <button class="meni-dugme" type="button" aria-expanded="false" aria-controls="glavni-meni">
@@ -124,6 +125,7 @@
         <article class="pb-kartica">
           <h3>UAN 32</h3>
           <p>Folyékony nitrogén három formában: a nitrát azonnal hat, az ammónium gyorsan, az amid tartósan.</p>
+          <div class="oblici" aria-hidden="true"><div><span>nitrát</span><i style="--t:.5s"></i></div><div><span>ammónium</span><i style="--t:1.4s"></i></div><div><span>amid</span><i style="--t:2.8s"></i></div></div>
           <p class="pb-kada"><strong>Mikor:</strong> vetés előtt és fejtrágyázáskor — kalászosok, repce, kukorica; nagy cseppet adó fúvókákkal.</p>
         </article>
         <article class="pb-kartica">
@@ -143,9 +145,9 @@
       <span class="oznaka">Miért folyékony</span>
       <h2 id="pb-zasto">Pontos adag, a megfelelő időben, a megfelelő helyre</h2>
       <div class="pb-brojke">
-        <div class="pb-brojka"><strong>+7 %</strong><span>kukoricatermés megosztott nitrogén-fejtrágyázással.</span><a class="izvor-veza" href="#pb-izvori">[1]</a></div>
-        <div class="pb-brojka"><strong>−55 %</strong><span>ammónia-párolgás, ha a nitrogént a talajba juttatják.</span><a class="izvor-veza" href="#pb-izvori">[2]</a></div>
-        <div class="pb-brojka"><strong>+84 %</strong><span>felvett foszfor APP-vel kukorica-kísérletben, a kontrollhoz képest.</span><a class="izvor-veza" href="#pb-izvori">[3]</a></div>
+        <div class="pb-brojka" style="--p:7"><strong>+7 %</strong><span>kukoricatermés megosztott nitrogén-fejtrágyázással.</span><a class="izvor-veza" href="#pb-izvori">[1]</a></div>
+        <div class="pb-brojka" style="--p:55"><strong>−55 %</strong><span>ammónia-párolgás, ha a nitrogént a talajba juttatják.</span><a class="izvor-veza" href="#pb-izvori">[2]</a></div>
+        <div class="pb-brojka" style="--p:84"><strong>+84 %</strong><span>felvett foszfor APP-vel kukorica-kísérletben, a kontrollhoz képest.</span><a class="izvor-veza" href="#pb-izvori">[3]</a></div>
       </div>
     </section>
 
@@ -182,7 +184,7 @@
           <div class="kalkulator__rezultat" aria-live="polite">
             <div><strong id="kalk-l">—</strong><span>liter UAN 32</span></div>
             <div><strong id="kalk-t">—</strong><span>tonna</span></div>
-            <div><strong id="kalk-m3">—</strong><span>m³ tartály</span></div>
+            <div><svg class="rez" viewBox="0 0 26 34" aria-hidden="true" focusable="false"><rect class="rez__tecnost" x="4.5" y="9" width="17" height="21.5" rx="2"/><path class="rez__okvir" d="M9 6V3h8v3M5 6h16a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/></svg><strong id="kalk-m3">—</strong><span>m³ tartály</span></div>
           </div>
           <a class="dugme" href="#pp-naslov">Ajánlatot kérek erre a mennyiségre</a>
         </form>
@@ -214,7 +216,7 @@
   <div class="okvir podnozje__mreza">
     <div class="podnozje__firma">
       <a class="znak znak--svetli" href="index.html">
-        <img src="../img/logo.png" alt="" width="45" height="60">
+        <span class="znak__slika"><img src="../img/logo.png" alt="" width="45" height="60"></span>
         <span class="znak__tekst"><span class="znak__ime">Ferti Shop</span><span class="znak__geslo">Megoldások a sikeres termeléshez</span></span><span class="vidljivo-citacu">, kezdőlap</span>
       </a>
       <p>Műtrágyák a precíziós gazdálkodáshoz, lassan feltáródó nitrogénnel és foszforral, a folyékony műtrágyák logisztikája, agronómusokkal együttműködve.</p>
@@ -256,7 +258,7 @@
 </footer>
 
 
-<script src="../js/sajt.js?v=0b9e22336e" defer></script>
-<script src="../js/oblacic.js?v=0b9e22336e" data-chat="https://tranzit-eu.onrender.com/chat?jezik=hu" data-naslov="Ferti Shop asszisztens" defer></script>
+<script src="../js/sajt.js?v=e7e53837eb" defer></script>
+<script src="../js/oblacic.js?v=e7e53837eb" data-chat="https://tranzit-eu.onrender.com/chat?jezik=hu" data-naslov="Ferti Shop asszisztens" defer></script>
 </body>
 </html>

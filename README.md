@@ -14,6 +14,13 @@ Statičan sajt (HTML + CSS + malo JavaScript-a), bez servera i bez baze. Raspore
 `docs/` se pri svakom sklapanju pravi iznova — ne menjati ga ručno. Fajlovi koji moraju u koren objave
 (`robots.txt`, verifikacioni fajl za Google…) idu u `staticno/`. Fajl `docs/CNAME` (domen na GitHub Pages) se čuva sam.
 
+## Animacije
+
+Bez biblioteka i bez GIF-a: CSS + inline SVG + jedan mali WebM. Sve je na dnu `staticno/css/stil.css` (blok „Animacije”) i `staticno/js/sajt.js` (dva poslednja bloka).
+- `html.anim` postavlja mali skript u `<head>` (`delovi/osnova.html`) samo kad pregledač ima IntersectionObserver i **nije** uključeno prefers-reduced-motion; bez te klase ništa se ne krije ni ne pomera.
+- `.vidljivo` dodaje sajt.js kad element uđe u vidno polje (kartice, prstenovi, trake, koren, koraci).
+- Znak (logotip): `img/znak-film.webm` (~50 KB, 108×144) preko PNG-a, isečen maskom `img/znak-maska.png`. Učitava se tek posle `load`, jednom po poseti (kasnije na prelazak mišem), ne kod saveData/2G/reduced-motion. Za novi film: isti odnos 3:4, crna pozadina, ponovo napraviti masku.
+
 ## Asistent (oblačić)
 
 `staticno/js/oblacic.js` — dugme „Pitajte nas” dole desno na svakoj strani. Na prvi klik otvara stranicu

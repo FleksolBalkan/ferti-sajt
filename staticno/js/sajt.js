@@ -244,3 +244,85 @@
   // slika banera (lazy u skrivenom prozoru) se učita u miru posle strane, da prozor ne čeka sliku
   window.addEventListener('load', function () { var im = prozor.querySelector('img[loading=lazy]'); if (im) setTimeout(function () { im.loading = 'eager'; }, 1500); });
 })();
+
+// Animacije (bez biblioteka): .vidljivo se dodaje tek kad element uđe u vidno polje (html.anim postavlja mali skript u <head>;
+// nema ga kad je uključeno prefers-reduced-motion, pa tada ništa ne krije i ne pomera sadržaj).
+(function () {
+  var koren = document.documentElement;
+  var rez = document.querySelector('.rez');
+  // kalkulator: rezervoar (100 m³ = pun) i „kucanje” brojki — samo kad posetilac menja polja
+  var kalk = document.getElementById('kalk');
+  if (kalk && rez) {
+    var rezultat = kalk.querySelector('.kalkulator__rezultat'), m3 = document.getElementById('kalk-m3'), pocetno = true;
+    var nivo = function () {
+      var n = parseFloat(String(m3.textContent).replace(/\./g, '').replace(',', '.'));
+      rezultat.style.setProperty('--nivo', isFinite(n) && n > 0 ? Math.min(1, Math.max(.07, n / 100)) : .07);
+    };
+    var kucni = function () {
+      Array.prototype.forEach.call(rezultat.querySelectorAll('strong'), function (s) { s.classList.remove('trep'); void s.offsetWidth; s.classList.add('trep'); });
+    };
+    nivo();
+    kalk.addEventListener('input', function () { nivo(); if (!koren.classList.contains('anim')) return; kucni(); });
+  }
+  if (!koren.classList.contains('anim') || !('IntersectionObserver' in window)) return;
+  var cilj = document.querySelectorAll('.proizvod, .resenje, .karta--veza, .pb-kartica, .detalj__slika, .problem__brojka, .pb-brojka, .oblici, .pb-koraci, .koren');
+  var io = new IntersectionObserver(function (zapisi) {
+    zapisi.forEach(function (z) { if (z.isIntersecting) { z.target.classList.add('vidljivo'); io.unobserve(z.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  Array.prototype.forEach.call(cilj, function (e) { io.observe(e); });
+})();
+
+// Znak (logotip): film (WebM, ~50 KB, oblik kapi) se puni tek posle učitavanja strane — jednom po poseti u zaglavlju, a posle toga
+// kad se pređe mišem/fokusira znak; u podnožju kad uđe u vidno polje. Podrazumevan prikaz je uvek PNG. Ništa se ne preuzima kod
+// prefers-reduced-motion, uključene uštede podataka (saveData), spore veze (2G) ili pregledača bez WebM-a.
+(function () {
+  var slike = document.querySelectorAll('.znak__slika');
+  if (!slike.length || !window.matchMedia) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var veza = navigator.connection || {};
+  if (veza.saveData || /(^|-)2g$/.test(veza.effectiveType || '')) return;
+  var probni = document.createElement('video');
+  if (!probni.canPlayType || !probni.canPlayType('video/webm; codecs="vp9"')) return;
+  var radi = true;
+  function pusti(slika) {
+    if (!radi || slika.classList.contains('igra')) return;
+    var v = slika.querySelector('.znak__film');
+    if (!v) {
+      var img = slika.querySelector('img');
+      v = document.createElement('video');
+      v.className = 'znak__film'; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
+      v.setAttribute('aria-hidden', 'true'); v.setAttribute('muted', '');
+      v.src = img.getAttribute('src').replace(/logo\.png.*$/, 'znak-film.webm');
+      v.addEventListener('ended', function () { slika.classList.remove('igra'); });
+      v.addEventListener('error', function () { radi = false; slika.classList.remove('igra'); v.remove(); });
+      slika.appendChild(v);
+    }
+    try { v.currentTime = 0; } catch (e) { /* još nije spreman */ }
+    var p = v.play();
+    slika.classList.add('igra');
+    if (p && p.catch) p.catch(function () { slika.classList.remove('igra'); });
+  }
+  var zaglavlje = document.querySelector('.zaglavlje .znak__slika');
+  if (zaglavlje) {
+    var znak = zaglavlje.parentNode;
+    ['pointerenter', 'focus'].forEach(function (d) { znak.addEventListener(d, function () { pusti(zaglavlje); }); });
+    var videno = false;
+    try { videno = sessionStorage.getItem('fs_znak') === '1'; } catch (e) { /* privatni režim */ }
+    if (!videno) {
+      window.addEventListener('load', function () {
+        setTimeout(function () {
+          try { sessionStorage.setItem('fs_znak', '1'); } catch (e) { /* privatni režim */ }
+          pusti(zaglavlje);
+        }, 1200);
+      });
+    }
+  }
+  var podnozje = document.querySelector('.podnozje .znak__slika');
+  if (podnozje && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (zapisi) {
+      if (zapisi[0].isIntersecting) { io.disconnect(); pusti(podnozje); }
+    }, { threshold: 0.9 });
+    io.observe(podnozje);
+    podnozje.parentNode.addEventListener('pointerenter', function () { pusti(podnozje); });
+  }
+})();

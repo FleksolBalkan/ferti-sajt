@@ -13,7 +13,8 @@
 <meta name="theme-color" content="#14301f">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/ikona.png">
-<link rel="stylesheet" href="css/stil.css?v=0b9e22336e">
+<link rel="stylesheet" href="css/stil.css?v=e7e53837eb">
+<script>(function(d){try{if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('anim')}catch(e){}})(document.documentElement)</script>
 <link rel="canonical" href="https://ferti-shop.com/">
 <meta property="og:url" content="https://ferti-shop.com/">
 <meta property="og:image" content="https://ferti-shop.com/img/og.jpg?v=2">
@@ -46,7 +47,7 @@
 <!-- FS2 traka --><a class="ponuda-traka" href="ponuda.html" data-ponuda-otvori><span class="ponuda-traka__tekst">Tečna đubriva za sezonu 2027</span><span class="ponuda-traka__dugme">Zatražite ponudu</span></a><!-- /FS2 traka -->
   <div class="okvir zaglavlje__red">
     <a class="znak" href="index.html">
-      <img src="img/logo.png" alt="" width="54" height="72">
+      <span class="znak__slika"><img src="img/logo.png" alt="" width="54" height="72"></span>
       <span class="znak__tekst"><span class="znak__ime">Ferti Shop</span><span class="znak__geslo">Rešenja za uspešnu proizvodnju</span></span><span class="vidljivo-citacu">, početna strana</span>
     </a>
     <button class="meni-dugme" type="button" aria-expanded="false" aria-controls="glavni-meni">
@@ -117,9 +118,9 @@
       </div>
     </div>
     <div class="problem__brojke">
-      <div class="problem__brojka"><strong>≈ 47 %</strong><span>azota unetog u oranice u svetu završi u prinosu — 1961. bilo je 68 %.</span><a class="izvor-veza" href="#izvori">[1]</a></div>
-      <div class="problem__brojka"><strong>28 %</strong><span>azota iz đubriva kod kukuruza izgubi se već u sezoni primene (ogledi sa obeleženim azotom).</span><a class="izvor-veza" href="#izvori">[2]</a></div>
-      <div class="problem__brojka"><strong>18 %</strong><span>primenjenog azota iz mineralnih đubriva u proseku ode isparavanjem amonijaka.</span><a class="izvor-veza" href="#izvori">[3]</a></div>
+      <div class="problem__brojka" style="--p:47"><strong>≈ 47 %</strong><span>azota unetog u oranice u svetu završi u prinosu — 1961. bilo je 68 %.</span><a class="izvor-veza" href="#izvori">[1]</a></div>
+      <div class="problem__brojka" style="--p:28"><strong>28 %</strong><span>azota iz đubriva kod kukuruza izgubi se već u sezoni primene (ogledi sa obeleženim azotom).</span><a class="izvor-veza" href="#izvori">[2]</a></div>
+      <div class="problem__brojka" style="--p:18"><strong>18 %</strong><span>primenjenog azota iz mineralnih đubriva u proseku ode isparavanjem amonijaka.</span><a class="izvor-veza" href="#izvori">[3]</a></div>
     </div>
     <p class="problem__zakljucak">Gubici zavise od oblika hraniva, vremena i načina primene — upravo tu nova praksa pravi razliku.</p>
   </div>
@@ -146,6 +147,7 @@
         <span class="resenje__oznaka">Precizna primena</span>
         <h3>Tečni azot (UAN)</h3>
         <p>Tri oblika azota — deo deluje odmah, deo postepeno. Doza se precizno deli na više prihrana i unosi u traku ili u zemljište.</p>
+        <div class="oblici" aria-hidden="true"><div><span>nitratni</span><i style="--t:.5s"></i></div><div><span>amonijačni</span><i style="--t:1.4s"></i></div><div><span>ureični</span><i style="--t:2.8s"></i></div></div>
         <p class="resenje__dokaz"><strong>Ogledi:</strong> deljena prihrana kukuruza +7 % prinosa; unošenje u zemljište −55 % isparavanja amonijaka.<a class="izvor-veza" href="#izvori">[2][3]</a></p>
         <a class="karta__vise" href="primena.html"><span class="strelica">Primena UAN-a </span></a>
       </article>
@@ -270,7 +272,7 @@
       <div class="kalkulator__rezultat" aria-live="polite">
         <div><strong id="kalk-l">—</strong><span>litara UAN 32</span></div>
         <div><strong id="kalk-t">—</strong><span>tona</span></div>
-        <div><strong id="kalk-m3">—</strong><span>m³ rezervoar</span></div>
+        <div><svg class="rez" viewBox="0 0 26 34" aria-hidden="true" focusable="false"><rect class="rez__tecnost" x="4.5" y="9" width="17" height="21.5" rx="2"/><path class="rez__okvir" d="M9 6V3h8v3M5 6h16a3 3 0 0 1 3 3v21a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3z"/></svg><strong id="kalk-m3">—</strong><span>m³ rezervoar</span></div>
       </div>
       <a class="dugme" href="kontakt.html#ponuda">Zatražite ponudu za ovu količinu</a>
     </form>
@@ -385,7 +387,7 @@
   <div class="okvir podnozje__mreza">
     <div class="podnozje__firma">
       <a class="znak znak--svetli" href="index.html">
-        <img src="img/logo.png" alt="" width="45" height="60">
+        <span class="znak__slika"><img src="img/logo.png" alt="" width="45" height="60"></span>
         <span class="znak__tekst"><span class="znak__ime">Ferti Shop</span><span class="znak__geslo">Rešenja za uspešnu proizvodnju</span></span><span class="vidljivo-citacu">, početna strana</span>
       </a>
       <p>Đubriva za preciznu poljoprivredu i sa sporootpuštajućim azotom i fosforom, logistika tečnih đubriva, u saradnji sa agronomima.</p>
@@ -471,7 +473,7 @@
 <!-- FS5: na telefonu stalna traka pri dnu umesto automatskog prozora (Google: nametljivi prozori) -->
 <a class="ponuda-dno" href="ponuda.html" data-ponuda-otvori><span>Ponuda za sezonu 2027 —</span><span class="ponuda-dno__dugme">Zatražite</span></a>
 <!-- /FS2 prozor -->
-<script src="js/sajt.js?v=0b9e22336e" defer></script>
-<script src="js/oblacic.js?v=0b9e22336e" data-chat="https://tranzit-eu.onrender.com/chat?jezik=sr" data-naslov="Asistent Ferti Shop" defer></script>
+<script src="js/sajt.js?v=e7e53837eb" defer></script>
+<script src="js/oblacic.js?v=e7e53837eb" data-chat="https://tranzit-eu.onrender.com/chat?jezik=sr" data-naslov="Asistent Ferti Shop" defer></script>
 </body>
 </html>

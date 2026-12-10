@@ -853,3 +853,110 @@ html:has(.ponuda-strana) { scroll-padding-top: 90px; }
   .pb-kraj__dugme { width: 100%; text-align: center; }
   .pb-izvori { padding: 16px 20px 24px; background: var(--krem-2); }
 }
+
+/* ═══ Animacije (bez biblioteka, bez GIF-a) ═══════════════════════════════════════════════════════════
+   Pravila: samo transform / opacity / stroke-dashoffset; sve se gasi uz prefers-reduced-motion (pravilo na početku
+   fajla + html.anim se uopšte ne postavlja); „skriveno” početno stanje postoji samo pod html.anim (postavlja ga
+   mali skript u <head>), pa bez JS-a ili uz isključene animacije sadržaj ostaje običan i vidljiv.
+   Pojavljivanje: sajt.js dodaje .vidljivo kad element uđe u vidno polje. */
+@keyframes fs-ulaz { from { opacity: 0; transform: translateY(16px); } }
+@keyframes fs-hex { from { opacity: 0; scale: .4; rotate: -25deg; } }
+@keyframes fs-trep { 40% { transform: scale(1.09); color: #fff; } }
+@keyframes fs-kvaka { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes fs-kamion { from { left: 1%; } to { left: 66%; } }
+
+/* 1 — početna, naslovna: šestouglovi ulaze jedan po jedan (jednom, pri učitavanju; ne dira naslov ni sliku) */
+.naslovna__ikone svg { animation: fs-hex .7s cubic-bezier(.2, .9, .3, 1.25) backwards; }
+.naslovna__ikone svg:nth-child(1) { animation-delay: .25s; }
+.naslovna__ikone svg:nth-child(2) { animation-delay: .38s; }
+.naslovna__ikone svg:nth-child(3) { animation-delay: .51s; }
+.naslovna__ikone svg:nth-child(4) { animation-delay: .64s; }
+.naslovna__ikone svg:nth-child(5) { animation-delay: .77s; }
+.naslovna__ikone svg:nth-child(6) { animation-delay: .9s; }
+
+/* 5 — kartice i slike proizvoda izlaze kad uđu u vidno polje; pri prelasku mišem slika se blago podigne */
+.anim .proizvod, .anim .resenje, .anim .karta--veza, .anim .pb-kartica, .anim .detalj__slika img { opacity: 0; }
+.anim .proizvod.vidljivo, .anim .resenje.vidljivo, .anim .karta--veza.vidljivo, .anim .pb-kartica.vidljivo, .anim .detalj__slika.vidljivo img {
+  opacity: 1; animation: fs-ulaz .6s cubic-bezier(.2, .7, .2, 1) backwards; animation-delay: var(--d, 0s);
+}
+.mreza-proizvoda > :nth-child(3n+2), .resenja > :nth-child(4n+2), .mreza-3 > :nth-child(3n+2), .pb-kartice > :nth-child(3n+2) { --d: .09s; }
+.mreza-proizvoda > :nth-child(3n+3), .resenja > :nth-child(4n+3), .mreza-3 > :nth-child(3n+3), .pb-kartice > :nth-child(3n+3) { --d: .18s; }
+.resenja > :nth-child(4n+4) { --d: .27s; }
+.proizvod__slika img { transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .proizvod:hover .proizvod__slika img { transform: translateY(-4px) scale(1.04); } }
+
+/* 2 — prsten uz brojku (početna „Gde nestaje azot”, /ponuda „Zašto tečno”): iscrtava se do vrednosti (--p) */
+@property --pp { syntax: "<number>"; inherits: false; initial-value: 0; }
+.problem__brojka::before, .pb-brojka::before {
+  content: ""; position: absolute; right: 22px; bottom: 20px; width: 58px; aspect-ratio: 1; border-radius: 50%; --pp: var(--p, 0);
+  background: conic-gradient(var(--zuta) calc(var(--pp) * 3.6deg), rgba(255, 255, 255, .15) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+          mask: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+}
+.pb-brojka::before { right: 16px; bottom: 14px; width: 46px; }
+.problem__brojka span { display: block; padding-right: 76px; }
+.pb-brojka span { padding-right: 56px; }
+.anim .problem__brojka::before, .anim .pb-brojka::before { --pp: 0; transition: --pp 1.3s cubic-bezier(.2, .7, .2, 1) .15s; }
+.anim .problem__brojka.vidljivo::before, .anim .pb-brojka.vidljivo::before { --pp: var(--p, 0); }
+.problem__brojka:nth-child(2)::before, .pb-brojka:nth-child(2)::before { transition-delay: .3s; }
+.problem__brojka:nth-child(3)::before, .pb-brojka:nth-child(3)::before { transition-delay: .45s; }
+
+/* 3 — tri oblika azota u UAN-u: svaka traka se puni svojom brzinom (nitratni odmah, amonijačni brzo, amidni/ureični postepeno) */
+.oblici { display: grid; gap: 7px; margin: 2px 0 14px; }
+.oblici div { display: grid; grid-template-columns: 82px 1fr; align-items: center; gap: 8px; font-size: .78rem; font-weight: 700; color: var(--list-tamni); line-height: 1.2; }
+.oblici i { display: block; height: 8px; border-radius: 99px; background: var(--krem-2); position: relative; overflow: hidden; }
+.oblici i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(90deg, var(--list), var(--zuta)); transform-origin: 0 50%; }
+.anim .oblici i::after { transform: scaleX(0); }
+.anim .oblici.vidljivo i::after { transform: none; transition-property: transform; transition-duration: var(--t, 1s); transition-timing-function: cubic-bezier(.25, .8, .3, 1); transition-delay: .2s; }
+
+/* 4 — kalkulator: rezervoar se puni do izračunatih m³ (100 m³ = pun); brojke blago „kucnu” kad se promene */
+.rez { display: block; width: 26px; height: 34px; margin: 0 auto 6px; overflow: visible; }
+.rez__okvir { fill: none; stroke: var(--zuta); stroke-width: 2; stroke-linejoin: round; }
+.rez__tecnost { fill: var(--list); transform-box: fill-box; transform-origin: 50% 100%; transform: scaleY(var(--nivo, .3)); transition: transform .7s cubic-bezier(.3, .8, .3, 1); }
+.kalkulator__rezultat div { display: flex; flex-direction: column; justify-content: center; }
+.kalkulator__rezultat strong.trep { animation: fs-trep .45s ease; }
+
+/* 6 — /proizvodi, Ferti-start: iscrtava se koren iz semena („fosfor tamo gde koren počinje”) */
+.ferti-start { position: relative; }
+.koren { position: absolute; top: 12px; right: 22px; width: 124px; height: 86px; overflow: visible; }
+.koren path { fill: none; stroke: var(--list-tamni); stroke-width: 2; stroke-linecap: round; }
+.koren .koren__zem { stroke: var(--zuta); stroke-width: 2.5; }
+.koren .koren__seme { fill: var(--zuta); stroke: none; }
+.koren .koren__kap { fill: var(--list); stroke: none; }
+.ferti-start h4 { padding-right: 140px; }
+.anim .koren path[pathLength] { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.anim .koren .koren__seme, .anim .koren .koren__kap { opacity: 0; }
+.anim .koren.vidljivo path[pathLength] { stroke-dashoffset: 0; transition-property: stroke-dashoffset; transition-duration: 1.1s; transition-timing-function: cubic-bezier(.4, .1, .3, 1); }
+.anim .koren.vidljivo path:nth-of-type(3) { transition-delay: .35s; } .anim .koren.vidljivo path:nth-of-type(4) { transition-delay: .55s; }
+.anim .koren.vidljivo path:nth-of-type(5) { transition-delay: .7s; } .anim .koren.vidljivo path:nth-of-type(6) { transition-delay: .85s; }
+.anim .koren.vidljivo .koren__seme, .anim .koren.vidljivo .koren__kap { opacity: 1; transition-property: opacity; transition-duration: .4s; transition-delay: 1.3s; }
+@media (max-width: 520px) { .koren { display: none; } .ferti-start h4 { padding-right: 0; } }
+
+/* 7 — /ponuda, „Kako radimo”: koraci se pale redom, a kamion stiže do „Isporuka” */
+.pb-koraci { position: relative; }
+.pb-koraci::after {
+  content: ""; position: absolute; left: 1%; top: -14px; width: 30px; height: 18px; background: var(--list-tamni); z-index: 2; pointer-events: none; opacity: 0;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 18'%3E%3Cpath d='M0 1h18v11H0zM18 5h6l5 4v3H18z'/%3E%3Ccircle cx='7' cy='14.5' r='3'/%3E%3Ccircle cx='23' cy='14.5' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 18'%3E%3Cpath d='M0 1h18v11H0zM18 5h6l5 4v3H18z'/%3E%3Ccircle cx='7' cy='14.5' r='3'/%3E%3Ccircle cx='23' cy='14.5' r='3'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.anim .pb-koraci li::before { background: #c4d1bd; color: #fff; transition-property: background-color, color; transition-duration: .45s; transition-delay: var(--d, 0s); }
+.anim .pb-koraci.vidljivo li::before { background: var(--tamna); color: var(--zuta); }
+.pb-koraci li:nth-child(1) { --d: .1s; } .pb-koraci li:nth-child(2) { --d: .5s; } .pb-koraci li:nth-child(3) { --d: .9s; }
+.pb-koraci li:nth-child(4) { --d: 1.3s; } .pb-koraci li:nth-child(5) { --d: 1.7s; }
+.anim .pb-koraci.vidljivo::after { opacity: 1; animation: fs-kamion 1.3s cubic-bezier(.45, .05, .35, 1) .1s both; }
+@media (max-width: 860px) { .pb-koraci::after { display: none; } }
+
+/* 8 — obrazac: kvačica se iscrtava posle uspešnog slanja upita */
+.upit__poruka--ok { animation: fs-ulaz .45s ease backwards; }
+.upit__poruka--ok::before {
+  content: ""; display: inline-block; width: .85em; height: .45em; margin-right: .65em; vertical-align: .2em;
+  border: solid currentColor; border-width: 0 0 3px 3px; transform: rotate(-45deg); animation: fs-kvaka .5s ease-out .15s backwards;
+}
+
+/* ═══ Znak (logotip): film u obliku kapi preko PNG-a — vidi sajt.js; PNG ostaje podrazumevan prikaz ═══ */
+.znak__slika { position: relative; display: block; flex: none; line-height: 0; }
+.znak__film {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .4s ease;
+  -webkit-mask: url("../img/znak-maska.png") center / 100% 100% no-repeat; mask: url("../img/znak-maska.png") center / 100% 100% no-repeat;
+}
+.znak__slika.igra .znak__film { opacity: 1; }
