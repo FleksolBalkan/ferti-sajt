@@ -959,4 +959,48 @@ html:has(.ponuda-strana) { scroll-padding-top: 90px; }
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transition: opacity .4s ease;
   -webkit-mask: url("../img/znak-maska.png") center / 100% 100% no-repeat; mask: url("../img/znak-maska.png") center / 100% 100% no-repeat;
 }
-.znak__slika.igra .znak__film { opacity: 1; }
+.znak__slika.igra .znak__film, .naslovna__krug.igra .znak__film { opacity: 1; }
+
+/* ═══ /primena: shema prihrane pšenice (raste sa leva na desno, ~12 s) i „Tehnika primene” (petlja dok je vidljivo) ═══
+   Skriveno početno stanje samo pod html.anim; dugme „Ponovi” se vidi samo tada. Tempo: --t (sekundi po fenofazi). */
+@keyframes s-rast { from { opacity: 0; transform: scaleY(.04); } to { opacity: 1; transform: none; } }
+@keyframes s-poja { from { opacity: 0; } to { opacity: 1; } }
+@keyframes s-karta { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes s-crta { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.sema__ponovi { display: none; }
+.anim .sema__ponovi { display: inline-flex; margin: 10px 0 0; padding: 7px 16px; border: 1px solid var(--linija); border-radius: 999px; background: var(--bela); color: var(--list-tamni); font: 700 .88rem/1.2 var(--font); cursor: pointer; }
+.anim .sema__ponovi:hover { border-color: var(--list); background: var(--krem); }
+.sema__omot svg { --t: .75s; }
+.anim .sema__omot .s-bilj, .anim .sema__omot .s-fz, .anim .sema__omot .s-kart, .anim .sema__omot .s-isk, .anim .sema__omot .s-glava { opacity: 0; }
+.anim .sema__omot .s-linija { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.anim .sema__omot.vidljivo .s-bilj {
+  animation-name: s-rast; animation-duration: 1s; animation-timing-function: cubic-bezier(.2, .8, .3, 1); animation-fill-mode: both;
+  animation-delay: calc(var(--i) * var(--t) + .4s); transform-box: fill-box; transform-origin: 50% 100%;
+}
+.anim .sema__omot.vidljivo .s-fz { animation-name: s-poja; animation-duration: .5s; animation-fill-mode: both; animation-delay: calc(var(--i) * var(--t) + .8s); }
+.anim .sema__omot.vidljivo .s-kart { animation-name: s-karta; animation-duration: .7s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); animation-fill-mode: both; animation-delay: calc(var(--od) * var(--t) + .5s); }
+.anim .sema__omot.vidljivo .s-isk { animation-name: s-poja; animation-duration: .8s; animation-fill-mode: both; animation-delay: calc(var(--od) * var(--t) + .5s); }
+.anim .sema__omot.vidljivo .s-linija { animation-name: s-crta; animation-duration: calc(var(--n) * var(--t)); animation-timing-function: linear; animation-fill-mode: both; animation-delay: calc(var(--od) * var(--t) + 1s); }
+.anim .sema__omot.vidljivo .s-glava { animation-name: s-poja; animation-duration: .3s; animation-fill-mode: both; animation-delay: calc((var(--od) + var(--n)) * var(--t) + .9s); }
+
+@keyframes t-kap { 0% { transform: translateY(-30px); opacity: 0; } 15% { opacity: 1; } 80% { opacity: 1; } 100% { transform: translateY(52px); opacity: 0; } }
+@keyframes t-tok { 0% { offset-distance: 0%; opacity: 0; } 12% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+@keyframes t-lokva { 0%, 100% { transform: scale(.75); opacity: .65; } 60% { transform: scale(1.25); opacity: 1; } }
+@keyframes t-puls { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+@keyframes t-vrh { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.nacini .t-tok { display: none; }
+.anim .nacini .t-tok { display: inline; }
+.anim .nacini svg * { animation-play-state: paused; }
+.anim .nacini.uzivo svg * { animation-play-state: running; }
+.anim .nacini .t-strelice { animation-name: t-puls; animation-duration: 2.4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.anim .nacini .t-kapi circle { animation-name: t-kap; animation-duration: 2.4s; animation-iteration-count: infinite; animation-timing-function: ease-in; }
+.anim .nacini .t-tok circle { animation-name: t-tok; animation-duration: 2.4s; animation-iteration-count: infinite; animation-timing-function: ease-in; offset-rotate: 0deg; }
+.anim .nacini .t-lokve ellipse { animation-name: t-lokva; animation-duration: 2.4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; transform-box: fill-box; transform-origin: 50% 50%; }
+.anim .nacini .t-vrh path { animation-name: t-vrh; animation-duration: 2.4s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
+.t-kapi circle:nth-child(1) { animation-delay: 0s; } .t-kapi circle:nth-child(2) { animation-delay: .55s; } .t-kapi circle:nth-child(3) { animation-delay: 1.1s; }
+.t-kapi circle:nth-child(4) { animation-delay: .18s; } .t-kapi circle:nth-child(5) { animation-delay: .73s; } .t-kapi circle:nth-child(6) { animation-delay: 1.28s; }
+.t-kapi circle:nth-child(7) { animation-delay: .36s; } .t-kapi circle:nth-child(8) { animation-delay: .91s; } .t-kapi circle:nth-child(9) { animation-delay: 1.46s; }
+.t-tok circle:nth-child(odd) { animation-delay: 0s; } .t-tok circle:nth-child(even) { animation-delay: 1.2s; }
+.t-tok circle:nth-child(3), .t-tok circle:nth-child(4) { animation-delay: .35s; } .t-tok circle:nth-child(4) { animation-delay: 1.55s; }
+.t-tok circle:nth-child(5) { animation-delay: .7s; } .t-tok circle:nth-child(6) { animation-delay: 1.9s; }
+.t-lokve ellipse:nth-child(2) { animation-delay: .35s; } .t-lokve ellipse:nth-child(3) { animation-delay: .7s; }

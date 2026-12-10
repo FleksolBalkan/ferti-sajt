@@ -284,15 +284,17 @@
   var probni = document.createElement('video');
   if (!probni.canPlayType || !probni.canPlayType('video/webm; codecs="vp9"')) return;
   var radi = true;
+  var izvor = slike[0].querySelector('img').getAttribute('src').replace(/logo\.png.*$/, 'znak-film.webm');
   function pusti(slika) {
     if (!radi || slika.classList.contains('igra')) return;
     var v = slika.querySelector('.znak__film');
     if (!v) {
-      var img = slika.querySelector('img');
       v = document.createElement('video');
       v.className = 'znak__film'; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto'; v.tabIndex = -1;
       v.setAttribute('aria-hidden', 'true'); v.setAttribute('muted', '');
-      v.src = img.getAttribute('src').replace(/logo\.png.*$/, 'znak-film.webm');
+      // krug na naslovnoj slici: kap iz filma se poklapa sa kapi iz ikona.png (odnosi izmereni na obe slike)
+      if (slika.classList.contains('naslovna__krug')) v.style.cssText = 'left:13.87%;top:1.78%;width:71.59%;height:98.68%';
+      v.src = izvor;
       v.addEventListener('ended', function () { slika.classList.remove('igra'); });
       v.addEventListener('error', function () { radi = false; slika.classList.remove('igra'); v.remove(); });
       slika.appendChild(v);
@@ -317,6 +319,12 @@
       });
     }
   }
+  // Kontakt: krug na naslovnoj slici (ikona.png) — isti film preko kapi, posle učitavanja i pri prelasku mišem
+  var krug = document.querySelector('.naslovna__krug[style*="ikona.png"]');
+  if (krug) {
+    krug.addEventListener('pointerenter', function () { pusti(krug); });
+    window.addEventListener('load', function () { setTimeout(function () { pusti(krug); }, 1200); });
+  }
   var podnozje = document.querySelector('.podnozje .znak__slika');
   if (podnozje && 'IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (zapisi) {
@@ -325,4 +333,17 @@
     io.observe(podnozje);
     podnozje.parentNode.addEventListener('pointerenter', function () { pusti(podnozje); });
   }
+})();
+
+// /primena: shema pšenice kreće kad je vidljiva barem trećina (dugme „Ponovi” je pušta ispočetka); „Tehnika primene” se vrti samo dok je na ekranu
+(function () {
+  if (!document.documentElement.classList.contains('anim') || !('IntersectionObserver' in window)) return;
+  var omot = document.querySelector('.sema__omot'), dugme = document.querySelector('.sema__ponovi');
+  if (omot) {
+    var io = new IntersectionObserver(function (z) { if (z[0].isIntersecting) { omot.classList.add('vidljivo'); io.disconnect(); } }, { threshold: 0.35 });
+    io.observe(omot);
+    if (dugme) dugme.addEventListener('click', function () { omot.classList.remove('vidljivo'); void omot.offsetWidth; omot.classList.add('vidljivo'); });
+  }
+  var nacini = document.querySelector('.nacini');
+  if (nacini) new IntersectionObserver(function (z) { nacini.classList.toggle('uzivo', z[0].isIntersecting); }, { threshold: 0.2 }).observe(nacini);
 })();

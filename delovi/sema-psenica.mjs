@@ -117,13 +117,13 @@ function kartica(d, J, k) {
   const kgN = d.l.map(v => v * N_PO_L), kg = d.l.map(v => v * KG_PO_L);
   const x1 = x(d.od) - 34, x2 = x(d.do) + 34, w = 262;
   const kx = Math.min(x1, W - w - 10), ky = d.y, sy = ky + 96;
-  return `<g filter="url(#senka)"><rect x="${kx}" y="${ky}" width="${w}" height="86" rx="12" fill="url(#kart)" stroke="${d.boja}" stroke-width="1.5"/><rect x="${kx}" y="${ky}" width="7" height="86" rx="3" fill="${d.boja}"/></g>
+  return `<g class="s-kart"><g filter="url(#senka)"><rect x="${kx}" y="${ky}" width="${w}" height="86" rx="12" fill="url(#kart)" stroke="${d.boja}" stroke-width="1.5"/><rect x="${kx}" y="${ky}" width="7" height="86" rx="3" fill="${d.boja}"/></g>
 <text x="${kx + 18}" y="${ky + 22}" font-size="15" font-weight="800" fill="#1f2a22">${esc(t.naslov)}</text>
 <text x="${kx + 18}" y="${ky + 40}" font-size="11.5" fill="#57625a">${esc(t.pod)}</text>
 <text x="${kx + 18}" y="${ky + 66}" font-size="21" font-weight="800" fill="${d.boja}">${z(d.l[0])}–${z(d.l[1])} ${J.lha}</text>
-<text x="${kx + 18}" y="${ky + 80}" font-size="12" fill="#1f2a22"><tspan font-weight="700">= ${z(kgN[0])}–${z(kgN[1])} ${J.kgN}</tspan>  (${z(kg[0])}–${z(kg[1])} ${J.kg})</text>
-<path d="M${x1} ${sy} H${x2 - 10}" stroke="${d.boja}" stroke-width="4" stroke-linecap="round" opacity=".9"/><path d="M${x2 - 14} ${sy - 8} L${x2} ${sy} L${x2 - 14} ${sy + 8} z" fill="${d.boja}"/>
-<path d="M${x1} ${sy} V${TLO - 2}" stroke="${d.boja}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/><path d="M${x2} ${sy} V${TLO - 2}" stroke="${d.boja}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/>`;
+<text x="${kx + 18}" y="${ky + 80}" font-size="12" fill="#1f2a22"><tspan font-weight="700">= ${z(kgN[0])}–${z(kgN[1])} ${J.kgN}</tspan>  (${z(kg[0])}–${z(kg[1])} ${J.kg})</text></g>
+<g class="s-strela"><path class="s-linija" pathLength="1" d="M${x1} ${sy} H${x2 - 10}" stroke="${d.boja}" stroke-width="4" stroke-linecap="round" opacity=".9"/><path class="s-glava" d="M${x2 - 14} ${sy - 8} L${x2} ${sy} L${x2 - 14} ${sy + 8} z" fill="${d.boja}"/></g>
+<g class="s-isk"><path d="M${x1} ${sy} V${TLO - 2}" stroke="${d.boja}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/><path d="M${x2} ${sy} V${TLO - 2}" stroke="${d.boja}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".55"/></g>`;
 }
 
 function svg(j) {
@@ -140,16 +140,16 @@ function svg(j) {
 <text x="24" y="34" font-size="20" font-weight="800" fill="#1f2a22">${esc(J.naslov)}</text>
 <text x="${W - 24}" y="34" font-size="13" text-anchor="end" fill="#57625a">${esc(J.legenda)}</text>
 <!-- tlo kao blok -->
-<polygon points="20,${TLO} ${W - 20},${TLO} ${W - 60},${TLO - 26} 60,${TLO - 26}" fill="url(#tlo-gore)"/>
+<g class="s-tlo"><polygon points="20,${TLO} ${W - 20},${TLO} ${W - 60},${TLO - 26} 60,${TLO - 26}" fill="url(#tlo-gore)"/>
 <rect x="20" y="${TLO}" width="${W - 40}" height="46" fill="url(#tlo-lice)"/>
-<polygon points="${W - 20},${TLO} ${W - 60},${TLO - 26} ${W - 60},${TLO + 20} ${W - 20},${TLO + 46}" fill="#4a3624"/>
+<polygon points="${W - 20},${TLO} ${W - 60},${TLO - 26} ${W - 60},${TLO + 20} ${W - 20},${TLO + 46}" fill="#4a3624"/></g>
 `;
-  FAZE.forEach((f, i) => { s += biljka(i, f); });
+  FAZE.forEach((f, i) => { s += `<g class="s-bilj" style="--i:${i}">${biljka(i, f)}</g>`; });
   FAZE.forEach((f, i) => {
-    s += `<text x="${x(i)}" y="${TLO + 64}" font-size="11.5" text-anchor="middle" fill="#1f2a22">${esc(J.faze[i])}</text><text x="${x(i)}" y="${TLO + 84}" font-size="12" font-weight="700" text-anchor="middle" fill="#57625a">${f.b}</text>`;
+    s += `<g class="s-fz" style="--i:${i}"><text x="${x(i)}" y="${TLO + 64}" font-size="11.5" text-anchor="middle" fill="#1f2a22">${esc(J.faze[i])}</text><text x="${x(i)}" y="${TLO + 84}" font-size="12" font-weight="700" text-anchor="middle" fill="#57625a">${f.b}</text></g>`;
   });
   s += `<text x="${x(0) - 46}" y="${TLO + 84}" font-size="11" text-anchor="end" font-style="italic" fill="#57625a">${esc(J.bbch)}</text>`;
-  DOZE.forEach((d, k) => { s += kartica(d, J, k); });
+  DOZE.forEach((d, k) => { s += `<g class="s-dz" style="--od:${d.od};--n:${d.do - d.od + 1}">${kartica(d, J, k)}</g>`; });
   return s + '</svg>';
 }
 
