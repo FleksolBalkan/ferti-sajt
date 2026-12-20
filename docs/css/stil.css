@@ -670,6 +670,13 @@ tbody th { font-weight: 600; color: var(--tekst); }
 .poruci__tekst p { margin: 0 0 4px; }
 .poruci__tekst p:last-child { margin: 0; }
 .poruci .dugme { flex: 0 0 auto; }
+/* Dokumenti za preuzimanje ispod teksta proizvoda (vlasnik 20.12.2026): tip dokumenta i jezik na dugmetu, PDF oznaka */
+.preuzimanja { margin: 14px 0 6px; }
+.preuzimanja__naslov { font-weight: 700; margin: 0 0 8px; color: var(--tamna); }
+.preuzimanja ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.preuzimanja a { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid var(--linija); border-radius: 999px; background: var(--bela); color: var(--list-tamni); font-size: .92rem; text-decoration: none; }
+.preuzimanja a::before { content: "PDF"; font-size: .68rem; font-weight: 700; letter-spacing: .04em; color: var(--bela); background: #c0392b; border-radius: 4px; padding: 2px 5px; }
+.preuzimanja a:hover { border-color: var(--list-tamni); background: var(--list-tamni); color: var(--bela); }
 .detalj--uan { margin-top: 36px; border-bottom: 0; padding-bottom: 0; }
 .detalj__slika--foto img { object-position: center bottom; }
 .proizvod__slika--foto { padding: 0; overflow: hidden; }
