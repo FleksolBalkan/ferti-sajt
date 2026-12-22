@@ -240,7 +240,10 @@
     if (max > 0 && window.scrollY / max >= 0.5) auto();
   }
   sat = setTimeout(auto, 30000);
-  window.addEventListener('scroll', naSkrol, { passive: true });
+  // dolazak preko sidra proizvoda (npr. iz mejla: proizvodi.html#polyfert, 22.12.2026): skok na proizvod nije „pročitao pola strane” —
+  //   prozor ne sme odmah da prekrije proizvod; važi samo pravilo od 30 s
+  var sidro = null; try { sidro = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) { sidro = null; }
+  if (!sidro) window.addEventListener('scroll', naSkrol, { passive: true });
   // slika banera (lazy u skrivenom prozoru) se učita u miru posle strane, da prozor ne čeka sliku
   window.addEventListener('load', function () { var im = prozor.querySelector('img[loading=lazy]'); if (im) setTimeout(function () { im.loading = 'eager'; }, 1500); });
 })();
