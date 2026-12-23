@@ -7,7 +7,7 @@ const koren = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 const T = {
   sr: {
-    polyAlt: 'Kanister POLYFERT 11-37 od 14 kg', triAlt: 'Kanister TRI 42N (UAN 32) od 20 l',
+    polyAlt: 'Kanister POLYFERT 11:37 od 14 kg', triAlt: 'Kanister TRI 42N (UAN 32) od 20 l',
     poruci: 'Poruči', pak: 'Pakovanje', vece: 'Veće količine',
     polyPak: 'kanister 14 kg (10 l)', polyInfo: 'U kanisteru je 1,5 kg N i 5,2 kg P₂O₅ — dovoljno za oko 0,5 ha starta uz seme (20–25 l/ha).',
     polyVece: 'IBC kontejner 1000 l.',
@@ -16,7 +16,7 @@ const T = {
     triVece: 'IBC kontejner 1000 l i cisterna na vašu adresu (oko 24 t); za skladištenje fleksibilni rezervoari — <a href="oprema.html">Oprema i alati</a>.',
   },
   hu: {
-    polyAlt: '14 kg-os POLYFERT 11-37 kanna', triAlt: '20 l-es TRI 42N (UAN 32) kanna',
+    polyAlt: '14 kg-os POLYFERT 11:37 kanna', triAlt: '20 l-es TRI 42N (UAN 32) kanna',
     poruci: 'Rendelés', pak: 'Csomagolás', vece: 'Nagyobb mennyiség',
     polyPak: '14 kg-os (10 l) kanna', polyInfo: 'A kannában 1,5 kg N és 5,2 kg P₂O₅ van — kb. 0,5 ha vetéssel egy menetben végzett starttrágyázásához elegendő (20–25 l/ha).',
     polyVece: '1000 l-es IBC-tartály.',
@@ -25,7 +25,7 @@ const T = {
     triVece: '1000 l-es IBC-tartály és tartálykocsi az Ön címére (kb. 24 t); tároláshoz rugalmas tartályok — <a href="oprema.html">Felszerelés és eszközök</a>.',
   },
   ro: {
-    polyAlt: 'Canistră POLYFERT 11-37 de 14 kg', triAlt: 'Canistră TRI 42N (UAN 32) de 20 l',
+    polyAlt: 'Canistră POLYFERT 11:37 de 14 kg', triAlt: 'Canistră TRI 42N (UAN 32) de 20 l',
     poruci: 'Comandă', pak: 'Ambalaj', vece: 'Cantități mai mari',
     polyPak: 'canistră de 14 kg (10 l)', polyInfo: 'Canistra conține 1,5 kg N și 5,2 kg P₂O₅ — suficient pentru circa 0,5 ha de fertilizare la start odată cu semănatul (20–25 l/ha).',
     polyVece: 'container IBC de 1000 l.',
