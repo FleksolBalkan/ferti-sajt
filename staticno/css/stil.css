@@ -1016,8 +1016,14 @@ html:has(.ponuda-strana) { scroll-padding-top: 90px; }
 /* DEKADRIP (23.12.2026): uvod preko cele sirine okvira; koristi hraniva ispod prezentacije svakog proizvoda */
 .uvod-siroko { margin: 0 0 20px; }
 .uvod-siroko p { margin: 0 0 14px; color: var(--sivi); line-height: 1.65; }
-.koristi { grid-column: 1 / -1; }
-.koristi h4 { font-size: 1.2rem; margin: 0 0 .4em; }
-.koristi__mreza { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; list-style: none; padding: 0; margin: 16px 0 0; }
-.koristi__mreza li { background: var(--bela); border: 1px solid var(--linija); border-left: 4px solid var(--list); border-radius: 12px; padding: 14px 18px; line-height: 1.55; }
-.koristi__mreza strong { display: block; color: var(--list-tamni); margin-bottom: 2px; }
+/* .koristi stoji IZA article.detalj, ne u njemu: dzak (position: sticky) inace prelazi preko teksta */
+.detalj:has(+ .koristi) { border-bottom: 0; padding-bottom: 28px; }
+.koristi { margin: 0 0 24px; background: var(--bela); border: 1px solid var(--linija); border-top: 4px solid var(--list); border-radius: var(--radijus); padding: 26px 30px 10px; }
+.koristi__naslov { font-size: clamp(1.2rem, 1.05rem + .6vw, 1.45rem); margin: 0 0 .4em; }
+.koristi__ime { display: block; font-size: .95rem; color: var(--list-tamni); margin-bottom: 4px; }
+.koristi > p { margin: 0 0 14px; line-height: 1.65; }
+.koristi__spisak { list-style: none; padding: 0; margin: 0; }
+.koristi__spisak li { display: grid; grid-template-columns: 200px 1fr; gap: 4px 24px; padding: 13px 0; border-top: 1px solid var(--linija); line-height: 1.55; }
+.koristi__spisak strong { color: var(--list-tamni); }
+@media (min-width: 761px) { .uvod-siroko p, .koristi > p, .koristi__spisak span, .detalj:has(+ .koristi) .detalj__tekst > p:not(.detalj__formula) { text-align: justify; hyphens: auto; } }
+@media (max-width: 760px) { .koristi { padding: 20px 18px 6px; } .koristi__spisak li { grid-template-columns: 1fr; } }
