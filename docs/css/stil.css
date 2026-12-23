@@ -1013,3 +1013,11 @@ html:has(.ponuda-strana) { scroll-padding-top: 90px; }
 .t-tok circle:nth-child(3), .t-tok circle:nth-child(4) { animation-delay: .35s; } .t-tok circle:nth-child(4) { animation-delay: 1.55s; }
 .t-tok circle:nth-child(5) { animation-delay: .7s; } .t-tok circle:nth-child(6) { animation-delay: 1.9s; }
 .t-lokve ellipse:nth-child(2) { animation-delay: .35s; } .t-lokve ellipse:nth-child(3) { animation-delay: .7s; }
+/* DEKADRIP (23.12.2026): uvod preko cele sirine okvira; koristi hraniva ispod prezentacije svakog proizvoda */
+.uvod-siroko { margin: 0 0 20px; }
+.uvod-siroko p { margin: 0 0 14px; color: var(--sivi); line-height: 1.65; }
+.koristi { grid-column: 1 / -1; }
+.koristi h4 { font-size: 1.2rem; margin: 0 0 .4em; }
+.koristi__mreza { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 14px; list-style: none; padding: 0; margin: 16px 0 0; }
+.koristi__mreza li { background: var(--bela); border: 1px solid var(--linija); border-left: 4px solid var(--list); border-radius: 12px; padding: 14px 18px; line-height: 1.55; }
+.koristi__mreza strong { display: block; color: var(--list-tamni); margin-bottom: 2px; }
