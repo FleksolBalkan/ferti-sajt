@@ -22,7 +22,7 @@
     sr: { pitajte: 'Pitajte nas', otvori: 'Pitajte nas — razgovor sa asistentom', zatvoriDug: 'Zatvori razgovor sa asistentom', zatvori: 'Zatvori razgovor',
       povezujem: 'Povezujem se sa asistentom…', budi: 'Asistent se budi, još samo malo…', nedostupan: 'Asistent trenutno nije dostupan. Pozovite nas ili pokušajte ponovo.', ponovo: 'Pokušaj ponovo' },
     hu: { pitajte: 'Kérdezzen', otvori: 'Kérdezzen — beszélgetés az asszisztenssel', zatvoriDug: 'Beszélgetés bezárása', zatvori: 'Bezárás',
-      povezujem: 'Kapcsolódás az asszisztenshez…', budi: 'Az asszisztens ébred, még egy kis türelmet…', nedostupan: 'Az asszisztens jelenleg nem elérhető. Hívjon minket, vagy próbálja újra.', ponovo: 'Újra' },
+      povezujem: 'Kapcsolódás az asszisztenshez…', budi: 'Az asszisztens indul, egy kis türelmet kérünk…', nedostupan: 'Az asszisztens jelenleg nem elérhető. Hívjon minket, vagy próbálja újra.', ponovo: 'Újra' },
     ro: { pitajte: 'Întrebați-ne', otvori: 'Întrebați-ne — conversație cu asistentul', zatvoriDug: 'Închide conversația cu asistentul', zatvori: 'Închide conversația',
       povezujem: 'Conectare la asistent…', budi: 'Asistentul pornește, încă puțin…', nedostupan: 'Asistentul nu este disponibil acum. Sunați-ne sau încercați din nou.', ponovo: 'Încercați din nou' }
   };
