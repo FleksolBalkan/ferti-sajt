@@ -19,11 +19,11 @@
 
   // tekstovi po jeziku strane (<html lang>)
   var RECNIK = {
-    sr: { pitajte: 'Pitajte nas', otvori: 'Pitajte nas — razgovor sa asistentom', zatvoriDug: 'Zatvori razgovor sa asistentom', zatvori: 'Zatvori razgovor',
+    sr: { pitajte: 'Kap znanja', otvori: 'Kap znanja, chatbot — otvori razgovor', zatvoriDug: 'Zatvori razgovor sa asistentom', zatvori: 'Zatvori razgovor',
       povezujem: 'Povezujem se sa asistentom…', budi: 'Asistent se budi, još samo malo…', nedostupan: 'Asistent trenutno nije dostupan. Pozovite nas ili pokušajte ponovo.', ponovo: 'Pokušaj ponovo' },
-    hu: { pitajte: 'Kérdezzen', otvori: 'Kérdezzen — beszélgetés az asszisztenssel', zatvoriDug: 'Beszélgetés bezárása', zatvori: 'Bezárás',
+    hu: { pitajte: 'Egy csepp tudás', otvori: 'Egy csepp tudás, chatbot — beszélgetés megnyitása', zatvoriDug: 'Beszélgetés bezárása', zatvori: 'Bezárás',
       povezujem: 'Kapcsolódás az asszisztenshez…', budi: 'Az asszisztens indul, egy kis türelmet kérünk…', nedostupan: 'Az asszisztens jelenleg nem elérhető. Hívjon minket, vagy próbálja újra.', ponovo: 'Újra' },
-    ro: { pitajte: 'Întrebați-ne', otvori: 'Întrebați-ne — conversație cu asistentul', zatvoriDug: 'Închide conversația cu asistentul', zatvori: 'Închide conversația',
+    ro: { pitajte: 'Un strop de știință', otvori: 'Un strop de știință, chatbot — deschide conversația', zatvoriDug: 'Închide conversația cu asistentul', zatvori: 'Închide conversația',
       povezujem: 'Conectare la asistent…', budi: 'Asistentul pornește, încă puțin…', nedostupan: 'Asistentul nu este disponibil acum. Sunați-ne sau încercați din nou.', ponovo: 'Încercați din nou' }
   };
   var T = RECNIK[(document.documentElement.lang || 'sr').slice(0, 2).toLowerCase()] || RECNIK.sr;
@@ -35,6 +35,8 @@
     '.fo-dugme:hover{background:#14301f;transform:translateY(-2px)}',
     '.fo-dugme:focus-visible{outline:3px solid #14301f;outline-offset:3px;box-shadow:0 0 0 6px #fff}',
     '.fo-dugme svg{width:28px;height:28px;flex:none}',
+    '.fo-natpis{display:flex;flex-direction:column;align-items:flex-start;gap:4px;white-space:nowrap}',
+    '.fo-natpis small{font-size:12px;font-weight:600;line-height:1;color:#e4e88a}',
     '.fo-dugme .fo-x{display:none}',
     '.fo-dugme[aria-expanded="true"] .fo-ob{display:none}',
     '.fo-dugme[aria-expanded="true"] .fo-x{display:block}',
@@ -92,7 +94,7 @@
     var dugme = el('button', { type: 'button', 'class': 'fo-dugme', 'aria-expanded': 'false', 'aria-controls': 'fo-panel',
       'aria-label': T.otvori });
     dugme.innerHTML = IKONA_OBLACIC + IKONA_X.replace('<svg ', '<svg class="fo-x" ') +
-      '<span class="fo-tacka" aria-hidden="true"></span><span class="fo-natpis">' + T.pitajte + '</span>';
+      '<span class="fo-tacka" aria-hidden="true"></span><span class="fo-natpis">' + T.pitajte + '<small>chatbot</small></span>';
 
     var panel = el('div', { id: 'fo-panel', 'class': 'fo-panel', role: 'dialog', 'aria-label': NASLOV });
     panel.hidden = true;
