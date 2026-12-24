@@ -21,9 +21,9 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 /* sidra: naslov ne sme ostati ispod lepljivog zaglavlja (i trake proizvoda gde postoji) */
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 104px; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: calc(var(--zaglavlje-v, 88px) + 16px); }
 /* sidra proizvoda (proizvodi.html#polyfert): zaglavlje + traka proizvoda na računaru završavaju na ~197 px — kartica počinje ispod, sa oznakom i naslovom (22.12.2026) */
-html:has(.navigacija-strane) { scroll-padding-top: 212px; }
+html:has(.navigacija-strane) { scroll-padding-top: calc(var(--zaglavlje-v, 88px) + var(--nav-strane-v, 90px) + 12px); }
 body {
   margin: 0; font-family: var(--font); font-size: 17px; line-height: 1.65;
   color: var(--tekst);
@@ -495,14 +495,15 @@ a:hover .strelica::after, .strelica:hover::after { transform: translateX(3px); }
 .poziv .dugmad { justify-content: flex-end; }
 
 /* ── strana proizvoda ── */
-.navigacija-strane { position: sticky; top: 88px; z-index: 50; background: var(--bela); border-bottom: 1px solid var(--linija); }
+/* --zaglavlje-v / --nav-strane-v meri sajt.js: žuta traka ponude podiže zaglavlje, pa fiksnih 88px sakrije prvi red kartica (24.12.2026) */
+.navigacija-strane { position: sticky; top: calc(var(--zaglavlje-v, 89px) - 1px); z-index: 50; background: var(--bela); border-bottom: 1px solid var(--linija); }
 .navigacija-strane ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 6px; }
-.navigacija-strane a { display: block; white-space: nowrap; padding: 14px 10px; color: var(--sivi); font-weight: 650; font-size: 14.5px; text-decoration: none; border-bottom: 3px solid transparent; }
+.navigacija-strane a { display: block; white-space: nowrap; padding: 8px 10px; color: var(--sivi); font-weight: 650; font-size: 14.5px; text-decoration: none; border-bottom: 3px solid transparent; }
 .navigacija-strane a:hover, .navigacija-strane a:focus-visible { color: var(--list-tamni); border-bottom-color: var(--list); }
 .navigacija-strane a:focus-visible { outline-offset: -3px; }
 .detalj { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 4vw, 56px); padding: 32px 0; border-bottom: 1px solid var(--linija); }
 .detalj:last-child { border-bottom: 0; }
-.detalj__slika { position: sticky; top: 170px; align-self: start; border-radius: var(--radijus); background: linear-gradient(180deg, var(--krem), var(--krem-2)); display: flex; justify-content: center; align-items: flex-end; padding: 34px 0 0; height: 280px; }
+.detalj__slika { position: sticky; top: calc(var(--zaglavlje-v, 88px) + var(--nav-strane-v, 82px)); align-self: start; border-radius: var(--radijus); background: linear-gradient(180deg, var(--krem), var(--krem-2)); display: flex; justify-content: center; align-items: flex-end; padding: 34px 0 0; height: 280px; }
 .detalj h3 { font-size: clamp(1.35rem, 1.1rem + .8vw, 1.7rem); margin-bottom: .25em; }
 .detalj__formula { font-weight: 800; color: var(--list-tamni); font-size: 1.1rem; margin-bottom: 14px; }
 .znacke { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; padding: 0; list-style: none; }
@@ -528,7 +529,7 @@ tbody th { font-weight: 600; color: var(--tekst); }
 .clanak h2 { margin-top: 1.6em; }
 .clanak h2:first-child { margin-top: 0; }
 .clanak h3 { margin-top: 1.4em; }
-.sadrzaj-strane { position: sticky; top: 120px; align-self: start; padding: 22px; border-radius: var(--radijus); background: var(--krem); border: 1px solid var(--linija); }
+.sadrzaj-strane { position: sticky; top: calc(var(--zaglavlje-v, 88px) + 32px); align-self: start; padding: 22px; border-radius: var(--radijus); background: var(--krem); border: 1px solid var(--linija); }
 .sadrzaj-strane h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .1em; color: var(--sivi); margin-bottom: 10px; }
 .sadrzaj-strane ol { margin: 0; padding-left: 1.2em; }
 .sadrzaj-strane li { margin-bottom: 6px; }
@@ -598,10 +599,8 @@ tbody th { font-weight: 600; color: var(--tekst); }
   }
   .ima-podmeni.otvoren .podmeni { display: block; }
   .meni__ponuda { display: inline-flex; margin-top: 18px; }
-  html { scroll-padding-top: 92px; }
-  html:has(.navigacija-strane) { scroll-padding-top: 150px; }
-  .navigacija-strane { top: 76px; }
   .navigacija-strane ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .navigacija-strane a { padding: 14px 10px; }
   .traka-strane::before { background: linear-gradient(180deg, rgba(10,30,18,.9), rgba(10,30,18,.8)); }
   .dve-kolone, .raspored-clanka, .poziv { grid-template-columns: 1fr; }
   .poziv .dugmad { justify-content: flex-start; }

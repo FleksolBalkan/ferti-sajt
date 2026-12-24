@@ -113,6 +113,19 @@
     var senka = function () { zaglavlje.classList.toggle('skrol', window.scrollY > 8); };
     window.addEventListener('scroll', senka, { passive: true });
     senka();
+    // Stvarna visina zaglavlja (sa žutom trakom ponude) i trake sa karticama → CSS: lepljivi delovi i skok na sidro ne prelaze jedno preko drugog
+    var navStrane = document.querySelector('.navigacija-strane');
+    var izmeri = function () {
+      var st = document.documentElement.style;
+      st.setProperty('--zaglavlje-v', zaglavlje.offsetHeight + 'px');
+      if (navStrane) st.setProperty('--nav-strane-v', navStrane.offsetHeight + 'px');
+    };
+    izmeri();
+    if ('ResizeObserver' in window) {
+      var pratilac = new ResizeObserver(izmeri);
+      pratilac.observe(zaglavlje);
+      if (navStrane) pratilac.observe(navStrane);
+    } else window.addEventListener('resize', izmeri);
   }
 })();
 
