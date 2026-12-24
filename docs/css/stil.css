@@ -1052,4 +1052,3 @@ html:has(.ponuda-strana) { scroll-padding-top: 90px; }
 /* UAN: fotografija terminala (vlasnik 24.12.2026) */
 .uan-foto { margin: 28px 0 0; border-radius: var(--radijus); overflow: hidden; background: var(--bela); border: 1px solid var(--linija); }
 .uan-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 70%; }
-.uan-foto figcaption { padding: 10px 16px; font-size: .92rem; color: var(--sivi); }
