@@ -497,8 +497,15 @@ a:hover .strelica::after, .strelica:hover::after { transform: translateX(3px); }
 /* ── strana proizvoda ── */
 /* --zaglavlje-v / --nav-strane-v meri sajt.js: žuta traka ponude podiže zaglavlje, pa fiksnih 88px sakrije prvi red kartica (24.12.2026) */
 .navigacija-strane { position: sticky; top: calc(var(--zaglavlje-v, 89px) - 1px); z-index: 50; background: var(--bela); border-bottom: 1px solid var(--linija); }
-.navigacija-strane ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 6px; }
-.navigacija-strane a { display: block; white-space: nowrap; padding: 8px 10px; color: var(--sivi); font-weight: 650; font-size: 14.5px; text-decoration: none; border-bottom: 3px solid transparent; }
+/* uvek jedan red (vlasnik 24.12.2026): linija proizvoda jednom, pa tipovi; gde ne stane, red se prevlači */
+.navigacija-strane ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; column-gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.navigacija-strane ul::-webkit-scrollbar { display: none; }
+.navigacija-strane ul:has(.grupa) { justify-content: space-between; }
+.navigacija-strane li { flex: none; }
+.navigacija-strane .grupa { display: flex; align-items: baseline; padding-left: 10px; }
+.grupa__ime { color: var(--list-tamni); font-weight: 800; font-size: 14.5px; white-space: nowrap; padding-right: 2px; }
+.navigacija-strane .grupa a { padding-left: 7px; padding-right: 7px; }
+.navigacija-strane a { display: block; white-space: nowrap; padding: 11px 10px 8px; color: var(--sivi); font-weight: 650; font-size: 14.5px; text-decoration: none; border-bottom: 3px solid transparent; }
 .navigacija-strane a:hover, .navigacija-strane a:focus-visible { color: var(--list-tamni); border-bottom-color: var(--list); }
 .navigacija-strane a:focus-visible { outline-offset: -3px; }
 .detalj { display: grid; grid-template-columns: 300px 1fr; gap: clamp(28px, 4vw, 56px); padding: 32px 0; border-bottom: 1px solid var(--linija); }
@@ -578,6 +585,12 @@ tbody th { font-weight: 600; color: var(--tekst); }
   /* na tabletu tekst heroja prelazi preko svetlog neba — jača senka po celoj širini */
   .hero::before { background: linear-gradient(90deg, rgba(10,30,18,.92) 0%, rgba(10,30,18,.84) 55%, rgba(10,30,18,.55) 100%); }
 }
+@media (min-width: 961px) and (max-width: 1200px) {
+  .navigacija-strane a, .grupa__ime { font-size: 13px; }
+  .navigacija-strane a { padding-left: 6px; padding-right: 6px; }
+  .navigacija-strane .grupa { padding-left: 6px; }
+  .navigacija-strane .grupa a { padding-left: 5px; padding-right: 5px; }
+}
 @media (max-width: 960px) {
   .zaglavlje__red { min-height: 76px; }
   .znak img { height: 50px; }
@@ -599,7 +612,7 @@ tbody th { font-weight: 600; color: var(--tekst); }
   }
   .ima-podmeni.otvoren .podmeni { display: block; }
   .meni__ponuda { display: inline-flex; margin-top: 18px; }
-  .navigacija-strane ul { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .navigacija-strane ul:has(.grupa) { justify-content: flex-start; }
   .navigacija-strane a { padding: 14px 10px; }
   .traka-strane::before { background: linear-gradient(180deg, rgba(10,30,18,.9), rgba(10,30,18,.8)); }
   .dve-kolone, .raspored-clanka, .poziv { grid-template-columns: 1fr; }
