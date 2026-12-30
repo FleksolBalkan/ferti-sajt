@@ -1052,3 +1052,18 @@ html:has(.ponuda-strana) { scroll-padding-top: 90px; }
 /* UAN: fotografija terminala (vlasnik 24.12.2026) */
 .uan-foto { margin: 28px 0 0; border-radius: var(--radijus); overflow: hidden; background: var(--bela); border: 1px solid var(--linija); }
 .uan-foto img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: center 70%; }
+/* Telefon, početna (vlasnik 31.12.2026): oba dugmeta vidljiva čim se sajt otvori — niža fotografija, dugmad iznad uvodnog teksta */
+@media (max-width: 640px) {
+  .naslovna--pocetna .naslovna__foto { height: clamp(96px, 17vh, 190px); height: clamp(96px, 17svh, 190px); }
+  .naslovna--pocetna .naslovna__talas { height: 36px; }
+  .naslovna--pocetna .naslovna__ikone { grid-template-columns: repeat(3, 36px); top: 8px; }
+  .naslovna--pocetna .naslovna__ikone svg { width: 36px; height: 31px; }
+  .naslovna--pocetna .naslovna__ikone svg:nth-child(3n+2) { transform: translateY(16px); }
+  .naslovna--pocetna .naslovna__telo { padding-top: 0; }
+  .naslovna--pocetna .naslovna__tekst { display: flex; flex-direction: column; align-items: flex-start; padding-top: 0; }
+  .naslovna--pocetna .hero__oznaka { margin-bottom: 10px; }
+  .naslovna--pocetna h1 { margin-bottom: 14px; font-size: clamp(1.5rem, 7.2vw, 1.95rem); line-height: 1.15; }
+  .naslovna--pocetna .dugmad { align-self: stretch; gap: 8px; }
+  .naslovna--pocetna .dugmad .dugme { min-height: 44px; padding-top: 8px; padding-bottom: 8px; }
+  .naslovna--pocetna .hero__uvod { order: 1; margin: 16px 0 0; }
+}
