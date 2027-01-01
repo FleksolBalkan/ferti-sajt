@@ -188,7 +188,8 @@ for (const j of Object.keys(jezici)) {
     }
 
     // funkcije kao zamena: znak $ u tekstu se ne tumači kao poseban obrazac
-    let osn = osnova;
+    // tekstovi iz biltena postoje samo na srpskom, pa je i mali link na dnu samo na srpskim stranama (vlasnik 1.1.2027)
+    let osn = j === GLAVNI ? osnova.replace(/<!-- \/?SAMO SR -->/g, '') : osnova.replace(/<!-- SAMO SR -->[\s\S]*?<!-- \/SAMO SR -->/g, '');
     if (podaci.bezProzora) osn = osn.replace(/<!-- FS2 prozor -->[\s\S]*?<!-- \/FS2 prozor -->/, '').replace(/<!-- FS2 traka -->[\s\S]*?<!-- \/FS2 traka -->/, '');
     osn = osn.replace('{{PONUDA_OBRAZAC}}', () => ponudaDeo('h2', 'prozor', 'loading="lazy"'))
       .replace('{{SADRZAJ}}', () => naslovna(ime, sadrzaj, KOREN).replace('{{PONUDA_OBRAZAC}}', () => ponudaDeo('h1', 'strana', 'fetchpriority="high"')));
