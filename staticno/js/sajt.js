@@ -378,3 +378,6 @@
   var io=new IntersectionObserver(function(z){ if(z[0].isIntersecting){ io.disconnect(); pusti(); } },{threshold:.25}); io.observe(f);
 })();
 /* /AZOT */
+
+// traka sa brendovima na početnoj (vlasnik 1.1.2027)
+(function(){var b=document.querySelector('.btraka');if(!b)return;var d=b.querySelector('.btraka__stop'),z0=d.getAttribute('aria-label');d.addEventListener('click',function(){var s=b.classList.toggle('stoji');d.setAttribute('aria-pressed',s);d.setAttribute('aria-label',s?d.dataset.pokreni:z0);d.firstChild.textContent=s?'►':'❚❚';d.blur()});if(!('IntersectionObserver' in window)){b.classList.add('ide');return}new IntersectionObserver(function(z){b.classList.toggle('ide',z[0].isIntersecting)}).observe(b)})();

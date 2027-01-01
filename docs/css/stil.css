@@ -1144,3 +1144,21 @@ html:has(.ponuda-strana) { scroll-padding-top: 90px; }
 @media (prefers-reduced-motion:reduce){.azot *{transition:none!important;animation:none!important}}
 .azot-blok{margin:34px 0 28px;scroll-margin-top:12px}.azot-blok>h3{font-size:clamp(1.4rem,1.1rem + 1.2vw,1.9rem);margin-bottom:.3em}.azot-blok>p{margin:0 0 18px;color:var(--sivi)}
 /* /AZOT */
+
+/* TRAKA SA BRENDOVIMA na početnoj (vlasnik 1.1.2027) */
+.btraka{position:relative;background:var(--bela);border-bottom:1px solid var(--linija);padding:16px 0}
+.btraka__okno{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 calc(100% - 110px),transparent calc(100% - 50px));mask-image:linear-gradient(90deg,transparent,#000 7%,#000 calc(100% - 110px),transparent calc(100% - 50px))}
+.btraka__voz{display:flex;width:max-content;animation:btraka 75s linear infinite paused}
+.btraka.ide .btraka__voz{animation-play-state:running}
+.btraka:hover .btraka__voz,.btraka:focus-within .btraka__voz,.btraka.stoji .btraka__voz{animation-play-state:paused}
+@keyframes btraka{to{transform:translateX(-50%)}}
+.btraka ul{display:flex;list-style:none;margin:0;padding:0}
+.btraka li{padding:0 8px}
+.btraka a{display:flex;align-items:center;gap:14px;min-width:236px;padding:10px 18px 10px 14px;border-radius:14px;text-decoration:none;color:var(--tamna);transition:background .2s}
+.btraka a:hover,.btraka a:focus-visible{background:var(--krem-2)}
+.btraka img{height:96px;width:auto;flex:none}
+.btraka b,.btraka small{display:block;white-space:nowrap}.btraka b{font-size:1.06rem;line-height:1.25}.btraka small{color:var(--sivi);font-size:.92rem}
+.btraka__stop{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer}
+.btraka__stop span{display:grid;place-items:center;width:30px;height:30px;margin:7px;border-radius:50%;background:rgba(20,48,31,.78);color:#fff;font-size:11px}
+@media(max-width:760px){.btraka{padding:10px 0}.btraka a{min-width:0;gap:10px;padding:8px 12px 8px 8px}.btraka img{height:76px}.btraka__voz{animation-duration:60s}}
+@media(prefers-reduced-motion:reduce){.btraka__okno{overflow-x:auto}.btraka__voz{animation:none}.btraka ul+ul,.btraka__stop{display:none}}
