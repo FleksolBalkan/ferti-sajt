@@ -363,3 +363,18 @@
   var nacini = document.querySelector('.nacini');
   if (nacini) new IntersectionObserver(function (z) { nacini.classList.toggle('uzivo', z[0].isIntersecting); }, { threshold: 0.2 }).observe(nacini);
 })();
+
+/* AZOT: put azota u zemljištu (proizvodi.html) — kreće tek kad uđe u vidno polje, igra jednom */
+(function(){
+  var f=document.querySelector('.azot'); if(!f) return;
+  var t, mirno=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dug=f.querySelectorAll('.az-koraci button');
+  function korak(k){ f.setAttribute('data-k',k); Array.prototype.forEach.call(dug,function(d){ var je=+d.getAttribute('data-k')===Math.max(1,k); d.classList.toggle('je',je); if(je) d.setAttribute('aria-current','step'); else d.removeAttribute('aria-current'); }); }
+  function pusti(){ clearTimeout(t); if(mirno){ korak(4); return; } korak(0); void f.offsetWidth; t=setTimeout(function dalje(){ var k=+f.getAttribute('data-k')+1; korak(k); if(k<4) t=setTimeout(dalje,k===1?4200:5600); },250); }
+  korak(4);
+  Array.prototype.forEach.call(dug,function(d){ d.addEventListener('click',function(){ clearTimeout(t); korak(+d.getAttribute('data-k')); }); });
+  f.querySelector('.az-ponovi').addEventListener('click',pusti);
+  if(mirno||!('IntersectionObserver' in window)) return;
+  var io=new IntersectionObserver(function(z){ if(z[0].isIntersecting){ io.disconnect(); pusti(); } },{threshold:.25}); io.observe(f);
+})();
+/* /AZOT */
