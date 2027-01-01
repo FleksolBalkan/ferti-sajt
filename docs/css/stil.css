@@ -353,6 +353,8 @@ a:hover .strelica::after, .strelica:hover::after { transform: translateX(3px); }
 .traka-strane .okvir { position: relative; }
 .traka-strane h1 { color: var(--bela); margin-bottom: .25em; }
 .traka-strane p { color: #e2ebdc; max-width: none; margin: 0; font-size: 1.08rem; }
+.traka-strane .katalog-red { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 16px; }
+.katalog-red__opis { font-size: .92rem; }
 .mrvice { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 14px; font-size: 14px; color: #cfdcc9; }
 .mrvice li + li::before { content: "/"; margin-right: 6px; opacity: .6; }
 .mrvice a { color: var(--zuta); text-decoration: none; }
