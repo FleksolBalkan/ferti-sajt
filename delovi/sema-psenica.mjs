@@ -5,12 +5,12 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const koren = join(dirname(fileURLToPath(import.meta.url)), '..');
-const N_PO_L = 0.39;   // kg N u 1 l UAN 30 (gustina 1,3 kg/l × 30 %)
-const KG_PO_L = 1.3;   // kg đubriva u 1 l
+const N_PO_L = 0.42;   // kg N u 1 l UAN 32 (gustina 1,32 kg/l × 32 %); do 2.1.2027 bilo UAN 30 (0,39)
+const KG_PO_L = 1.32;  // kg đubriva u 1 l
 
 const JEZICI = {
   sr: {
-    naslov: 'Raspored prihrana ozime pšenice đubrivom UAN 30',
+    naslov: 'Raspored prihrana ozime pšenice đubrivom UAN 32',
     faze: ['Nicanje', 'Izdanak', 'Bokorenje', 'Bokorenje', '1. kolence', '2. kolence', '3. kolence', 'List zastavičar', '', 'Klasanje', 'Cvetanje', '', 'Nalivanje zrna', 'Zrelost'],
     bbch: 'BBCH skala',
     doze: [
@@ -20,10 +20,10 @@ const JEZICI = {
       { naslov: '3. prihrana', pod: 'cvetanje · UAN + voda 1 : 3 – 1 : 4' },
     ],
     lha: 'l/ha', kgN: 'kg N/ha', kg: 'kg UAN/ha',
-    legenda: '1 l UAN 30 = 1,3 kg = 0,39 kg N',
+    legenda: '1 l UAN 32 = 1,32 kg = 0,42 kg N',
   },
   hu: {
-    naslov: 'Az őszi búza UAN 30 fejtrágyázásának ütemezése',
+    naslov: 'Az őszi búza UAN 32 fejtrágyázásának ütemezése',
     faze: ['Kelés', 'Hajtás', 'Bokrosodás', 'Bokrosodás', '1. nódusz', '2. nódusz', '3. nódusz', 'Zászlós levél', '', 'Kalászolás', 'Virágzás', '', 'Szemtelítődés', 'Érés'],
     bbch: 'BBCH-skála',
     doze: [
@@ -33,10 +33,10 @@ const JEZICI = {
       { naslov: '3. fejtrágya', pod: 'virágzás · UAN + víz 1 : 3 – 1 : 4' },
     ],
     lha: 'l/ha', kgN: 'kg N/ha', kg: 'kg UAN/ha',
-    legenda: '1 l UAN 30 = 1,3 kg = 0,39 kg N',
+    legenda: '1 l UAN 32 = 1,32 kg = 0,42 kg N',
   },
   ro: {
-    naslov: 'Calendarul fertilizărilor grâului de toamnă cu UAN 30',
+    naslov: 'Calendarul fertilizărilor grâului de toamnă cu UAN 32',
     faze: ['Răsărire', 'Lăstar', 'Înfrățire', 'Înfrățire', 'Nod 1', 'Nod 2', 'Nod 3', 'Frunza stindard', '', 'Înspicare', 'Înflorire', '', 'Umplerea bobului', 'Maturitate'],
     bbch: 'Scara BBCH',
     doze: [
@@ -46,7 +46,7 @@ const JEZICI = {
       { naslov: 'Fertilizarea 3', pod: 'înflorire · UAN + apă 1 : 3 – 1 : 4' },
     ],
     lha: 'l/ha', kgN: 'kg N/ha', kg: 'kg UAN/ha',
-    legenda: '1 l UAN 30 = 1,3 kg = 0,39 kg N',
+    legenda: '1 l UAN 32 = 1,32 kg = 0,42 kg N',
   },
 };
 
@@ -61,10 +61,10 @@ const FAZE = [
 ];
 // doze: raspon faza (indeksi), litri, visina kartice
 const DOZE = [
-  { od: 0, do: 1, l: [80, 100], y: 300, boja: '#8a6a45' },
-  { od: 2, do: 3, l: [150, 200], y: 226, boja: '#37752c' },
-  { od: 4, do: 8, l: [100, 120], y: 122, boja: '#557f2a' },
-  { od: 9, do: 11, l: [10, 50], y: 56, boja: '#7d8020' },
+  { od: 0, do: 1, l: [75, 95], y: 300, boja: '#8a6a45' },
+  { od: 2, do: 3, l: [140, 185], y: 226, boja: '#37752c' },
+  { od: 4, do: 8, l: [95, 110], y: 122, boja: '#557f2a' },
+  { od: 9, do: 11, l: [10, 45], y: 56, boja: '#7d8020' },
 ];
 
 const W = 1200, TLO = 436, X0 = 70, KORAK = 80;
