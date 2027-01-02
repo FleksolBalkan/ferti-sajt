@@ -16,8 +16,8 @@ const JEZICI = {
     doze: [
       { naslov: 'Nulta prihrana', pod: 'pre setve · čist UAN 1 : 0' },
       { naslov: '1. prihrana', pod: 'bokorenje · čist UAN' },
-      { naslov: '2. prihrana', pod: 'vlatanje · UAN + voda 1 : 2 – 1 : 4' },
-      { naslov: '3. prihrana', pod: 'cvetanje · UAN + voda 1 : 3 – 1 : 4' },
+      { naslov: '2. prihrana', pod: 'početak vlatanja · UAN + voda 1 : 3' },
+      { naslov: '3. prihrana', pod: 'po potrebi, do zastavičara · jako razređen' },
     ],
     lha: 'l/ha', kgN: 'kg N/ha', kg: 'kg UAN/ha',
     legenda: '1 l UAN 32 = 1,32 kg = 0,42 kg N',
@@ -29,8 +29,8 @@ const JEZICI = {
     doze: [
       { naslov: 'Nulladik fejtrágya', pod: 'vetés előtt · tiszta UAN 1 : 0' },
       { naslov: '1. fejtrágya', pod: 'bokrosodás · tiszta UAN' },
-      { naslov: '2. fejtrágya', pod: 'szárba indulás · UAN + víz 1 : 2 – 1 : 4' },
-      { naslov: '3. fejtrágya', pod: 'virágzás · UAN + víz 1 : 3 – 1 : 4' },
+      { naslov: '2. fejtrágya', pod: 'szárba indulás kezdete · UAN + víz 1 : 3' },
+      { naslov: '3. fejtrágya', pod: 'szükség esetén, zászlóslevélig · hígítva' },
     ],
     lha: 'l/ha', kgN: 'kg N/ha', kg: 'kg UAN/ha',
     legenda: '1 l UAN 32 = 1,32 kg = 0,42 kg N',
@@ -42,8 +42,8 @@ const JEZICI = {
     doze: [
       { naslov: 'Fertilizare zero', pod: 'înainte de semănat · UAN pur 1 : 0' },
       { naslov: 'Fertilizarea 1', pod: 'înfrățire · UAN pur' },
-      { naslov: 'Fertilizarea 2', pod: 'împăiere · UAN + apă 1 : 2 – 1 : 4' },
-      { naslov: 'Fertilizarea 3', pod: 'înflorire · UAN + apă 1 : 3 – 1 : 4' },
+      { naslov: 'Fertilizarea 2', pod: 'începutul împăierii · UAN + apă 1 : 3' },
+      { naslov: 'Fertilizarea 3', pod: 'la nevoie, până la frunza stindard · diluat' },
     ],
     lha: 'l/ha', kgN: 'kg N/ha', kg: 'kg UAN/ha',
     legenda: '1 l UAN 32 = 1,32 kg = 0,42 kg N',
@@ -62,9 +62,10 @@ const FAZE = [
 // doze: raspon faza (indeksi), litri, visina kartice
 const DOZE = [
   { od: 0, do: 1, l: [75, 95], y: 300, boja: '#8a6a45' },
-  { od: 2, do: 3, l: [140, 185], y: 226, boja: '#37752c' },
-  { od: 4, do: 8, l: [95, 110], y: 122, boja: '#557f2a' },
-  { od: 9, do: 11, l: [10, 45], y: 56, boja: '#7d8020' },
+  // 2.1.2027 (vlasnik: usaglasi sa znanjem): bokorenje do 165 l (220 kg UAN 32), početak vlatanja BBCH 30–32, treća najkasnije do lista zastavičara (37–39)
+  { od: 2, do: 3, l: [140, 165], y: 226, boja: '#37752c' },
+  { od: 4, do: 5, l: [45, 95], y: 122, boja: '#557f2a' },
+  { od: 7, do: 8, l: [20, 35], y: 26, boja: '#7d8020' },
 ];
 
 const W = 1200, TLO = 436, X0 = 70, KORAK = 80;
